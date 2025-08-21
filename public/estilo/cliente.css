@@ -1,0 +1,4 @@
+body { font-family: sans-serif; background: #e3f2fd; }
+h1 { color: #0277bd; }
+input, button { margin: 5px; padding: 5px; }
+button { background: #0288d1; color: white; border: none; }

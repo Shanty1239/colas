@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cliente</title>
+  <link rel="stylesheet" href="/estilo/cliente.css">
+</head>
+<body>
+  <h1>Registrar usuario</h1>
+  <input type="text" id="nombre" placeholder="Ingrese su nombre">
+  <button onclick="registrarUsuario()">Registrar</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    function registrarUsuario() {
+      const nombre = document.getElementById('nombre').value.trim();
+      if (nombre !== "") {
+        const usuario = { id: Date.now(), nombre };
+        console.log("Enviando usuario:", usuario);
+        socket.emit('nuevo-usuario', usuario);
+        document.getElementById('nombre').value = "";
+      }
+    }
+  </script>
+</body>
+</html>

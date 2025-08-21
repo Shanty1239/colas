@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin</title>
+  <link rel="stylesheet" href="/estilo/admin.css">
+</head>
+<body>
+  <h1>Panel Admin</h1>
+  <ul id="lista-usuarios"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    socket.on('lista-usuarios', (usuarios) => {
+      console.log("Usuarios recibidos en admin:", usuarios);
+      const lista = document.getElementById('lista-usuarios');
+      lista.innerHTML = "";
+      usuarios.forEach(u => {
+        const li = document.createElement('li');
+        li.textContent = u.nombre + " ";
+        const btn = document.createElement('button');
+        btn.textContent = "Marcar atendido";
+        btn.onclick = () => socket.emit('usuario-listo', u.id);
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
